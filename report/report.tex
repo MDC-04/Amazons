@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+%\usepackage{hyperef}
+\usepackage{geometry}
+\usepackage{amssymb}
+\geometry{hmargin=3cm,vmargin=3cm}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+%\rhead{AMAZONS}
+\lhead{PROJET DE SYSTÈME D'EXPLOITATION}
+\cfoot{\thepage}
+
+\begin{document}
+\begin{titlepage}
+    \centerline{\includegraphics[scale=0.3]{Logo.png}}
+    \centering
+        \vspace{1cm}
+    {\huge\bfseries - Rapport intermédiaire - \\}
+    {\huge\bfseries Projet de Système d'exploitation \\}
+	\vspace{2cm}
+    {\Large\itshape Abderrahim LAGRAOUI   \\ Majid MEDGHALI \\ Oussama BENMOUSSA \\ Mohamed Dyae CHELLAF \\ Mohamed Reda ELKHADER \\}
+    \vspace{2cm}
+	{\Large Département informatique S8\par}
+    {\Large Avril 2024\par}
+\end{titlepage}
+
+\section{Avancement actuel}
+\subsection{Thread.c}
+\subsubsection{Structures des données}
+
+\begin{itemize}
+    \item Structure \textbf{thread} : Une structure représentant un thread, qui contient :
+    \begin{itemize}
+        \item thread\_t \textbf{id} :  L'identifiant du thread de type \textit{thread\_t}
+        \item int \textbf{blocked} : Un booléen indiquant si le thread est bloqué
+        \item  int \textbf{finished} : Un booléen indiquant si le thread est terminé
+        \item struct thread * \textbf{waiting\_threads} : Un pointeur vers un autre thread qui attend que ce thread termine, cela est utilisé dans la synchronisation des threads, permettant à un thread d'attendre qu'un autre achève son exécution. 
+        \item  void *(*func) (void *) : Un pointeur de fonction représentant la fonction que doit exécuter ce thread.
+        \item void * \textbf{funcarg} : Un pointeur vers les arguments de la fonction précédente.
+        \item ucontext\_t \textbf{uc} : Le contexte d'exécution du thread, utilisé pour sauvegarder et restaurer l'état du thread lors des changements de contexte.
+        \item void * \textbf{ret} : Un pointeur void* pour stocker la valeur de retour de la fonction exécutée par le thread. Cela permet de récupérer le résultat de la fonction une fois que le thread a terminé.
+        \item int \textbf{stack\_id} : Un identifiant pour la pile d'exécution du thread, utilisé par Valgrind pour aider à identifier les fuites de mémoire spécifiques à un thread.
+        \item TAILQ\_ENTRY(thread) \textbf{queue\_threads} : Une macro définissant les champs nécessaires pour inclure cette structure dans une liste doublement chaînée, utilisée ici pour gérer les threads dans une file d'attente. 
+    \end{itemize}
+
+    \item Structure \textbf{main\_thread} : De type (\textit{struct thread *}) qui représente le thread principal du programme.
+
+    \item Structure \textbf{cuurent\_thread}
+\end{itemize}
+
+\section{Objectifs pour la suite du projet}
+
+\end{document}
+
